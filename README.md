@@ -18,6 +18,7 @@ A full-featured movie and TV show discovery web application built with Flask, fe
 - **AI Plot Insights**: Get AI-generated reasons to watch a movie
 - **"Because You Liked"**: Smart recommendations based on your viewing history
 - *Note: AI features require a Claude API key*
+- we are correct not addind any of AI API keys and you can add your self 
 
 ### User Features
 - **Profile Setup**: Personalized experience with favorite genres
