@@ -1,0 +1,51 @@
+# Virtual Environments
+.venv/
+venv/
+backend/venv/
+env/
+ENV/
+
+# Sensitive Information & Keys
+API_KEYS.txt
+*.pem
+*.key
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node & Frontend Build
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+build/
+.next/
+.npm
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Tooling
+.aider*

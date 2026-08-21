@@ -1,196 +1,260 @@
-# CineVerse - Movie & TV Show Discovery Web App
+# CodeMentor AI - AI-Integrated Code Testing & Mentorship Platform
 
-A full-featured movie and TV show discovery web application built with Flask, featuring a dark cinematic theme, AI-powered recommendations, and comprehensive movie database integration.
+An AI-powered platform where users submit code, receive AI analysis, skill rankings, and personalized improvement tips. Beginners get structured learning roadmaps, and admins can oversee all users' progress.
 
 ## Features
 
-### Core Functionality
-- **Search**: Search for movies and TV shows with real-time debounced search
-- **Filtering**: Advanced filters by genre, type, year range, rating, language, and runtime
-- **Discovery Modes**: 
-  - Surprise Me (random genre/year combinations)
-  - Hidden Gems (highly rated indie/classic films)
-  - Binge-Worthy (popular TV series)
-  - New Releases (recent movies)
+### Core Features
+- **Code Submission**: Submit code in multiple languages with AI-powered analysis
+- **Skill Ranking**: Get ranked as Beginner, Intermediate, Advanced, or Expert
+- **Personalized Roadmaps**: Auto-generated learning paths for beginners
+- **Progress Tracking**: Timeline view of all submissions and improvements
+- **Daily Challenges**: Daily coding problems to maintain consistency
+- **Streak Tracking**: Track daily challenge completion streaks
 
-### AI-Powered Features
-- **Mood-Based Recommendations**: Get personalized suggestions based on your mood
-- **AI Plot Insights**: Get AI-generated reasons to watch a movie
-- **"Because You Liked"**: Smart recommendations based on your viewing history
-- *Note: AI features require a Claude API key*
-- we are correct not addind any of AI API keys and you can add your self 
+### User Panel
+- Profile with current rank and level
+- Submission history with scores
+- Roadmap progress with checkable milestones
+- Progress timeline with dated entries
+- Daily challenge display and submission
 
-### User Features
-- **Profile Setup**: Personalized experience with favorite genres
-- **Watchlist**: Track movies you want to watch, are watching, or have finished
-- **Viewing History**: Automatically track movies you've viewed
-- **Reminders**: Set reminders to watch specific movies
-- **Notes**: Add personal notes to watchlist items
-- **Export/Import**: Export watchlist as TXT or JSON, import from JSON
+### Admin Panel
+- View all users with search/filter
+- Full user journey view (code + review history)
+- Add manual notes to user progress
+- Search by language or rank
 
-### Movie Details
-- **Comprehensive Info**: IMDb ratings, Metascore, Rotten Tomatoes scores
-- **Cast & Crew**: View actors, directors, and writers
-- **TV Show Info**: Season information, show status (ongoing/ended)
-- **Trailers**: Direct links to YouTube trailers
-- **Where to Watch**: Integration with JustWatch for streaming availability
-- **Awards**: Display award information
+## Tech Stack
 
-### Multi-Language Support
-- English, Hindi, Spanish, French
-- Full UI localization
+### Backend
+- **FastAPI**: Modern async Python web framework
+- **MongoDB**: Flexible document database via Beanie ODM
+- **Motor**: Async MongoDB driver
+- **JWT**: Token-based authentication
+- **Anthropic Claude API**: AI code analysis and roadmap generation
 
-### Responsive Design
-- Mobile-friendly with bottom navigation
-- Tablet and desktop optimized layouts
-- Touch-friendly interactions
+### Frontend
+- **React**: Component-based UI
+- **TailwindCSS**: Utility-first styling
+- **Monaco Editor**: Code editor component
+- **React Router**: Client-side routing
+- **Axios**: HTTP client
 
 ## Project Structure
 
 ```
-movies project/
-├── app.py                      # Flask application main file
-├── requirements.txt            # Python dependencies
-├── README.md                   # This file
-├── templates/
-│   └── index.html             # Main HTML template
-└── static/
-    ├── css/
-    │   └── style.css          # All application styles
-    └── js/
-        └── app.js             # All application logic
+backend/
+├── app/
+│   ├── core/
+│   │   ├── config.py          # Configuration settings
+│   │   ├── database.py        # MongoDB connection
+│   │   └── security.py       # JWT and password hashing
+│   ├── models/
+│   │   ├── user.py            # User model
+│   │   ├── submission.py      # Code submission model
+│   │   ├── roadmap.py         # Learning roadmap model
+│   │   ├── progress_log.py    # Progress tracking model
+│   │   ├── daily_challenge.py # Daily challenge model
+│   │   └── challenge_attempt.py # Challenge attempt model
+│   ├── routes/
+│   │   ├── auth.py            # Authentication endpoints
+│   │   ├── submissions.py     # Code submission endpoints
+│   │   ├── roadmaps.py        # Roadmap endpoints
+│   │   ├── progress.py        # Progress tracking endpoints
+│   │   ├── challenges.py      # Daily challenge endpoints
+│   │   └── admin.py           # Admin panel endpoints
+│   └── services/
+│       └── ai_service.py      # AI integration (Claude API)
+├── main.py                    # FastAPI application entry point
+├── requirements.txt           # Python dependencies
+└── .env.example              # Environment variables template
+
+frontend/
+├── src/
+│   ├── components/            # Reusable components
+│   ├── context/
+│   │   └── AuthContext.jsx   # Authentication context
+│   ├── pages/
+│   │   ├── Login.jsx         # Login page
+│   │   ├── Signup.jsx        # Signup page
+│   │   ├── Dashboard.jsx     # Main dashboard
+│   │   ├── Submit.jsx        # Code submission page
+│   │   ├── Roadmaps.jsx      # Roadmap view
+│   │   ├── Progress.jsx      # Progress timeline
+│   │   └── Admin.jsx         # Admin panel
+│   ├── services/
+│   │   └── api.js            # API client
+│   ├── App.jsx               # Main app component
+│   └── index.js              # React entry point
+├── public/
+│   └── index.html            # HTML template
+├── package.json              # Node dependencies
+├── tailwind.config.js        # Tailwind configuration
+└── .env.example              # Environment variables template
 ```
 
 ## Setup Instructions
 
 ### Prerequisites
 - Python 3.8 or higher
-- pip (Python package manager)
-- MongoDB (for user authentication and data persistence)
+- Node.js 16 or higher
+- MongoDB (local or MongoDB Atlas)
 
-### Installation
+### Backend Setup
 
-1. **Install dependencies:**
+1. **Navigate to backend directory:**
+   ```bash
+   cd backend
+   ```
+
+2. **Create virtual environment:**
+   ```bash
+   python -m venv venv
+   venv\Scripts\activate  # On Windows
+   source venv/bin/activate  # On Unix
+   ```
+
+3. **Install dependencies:**
    ```bash
    pip install -r requirements.txt
    ```
 
-2. **Set up environment variables:**
+4. **Configure environment variables:**
    ```bash
    cp .env.example .env
-   # Edit .env with your configuration
+   ```
+   Edit `.env` with your settings:
+   ```
+   MONGODB_URI=mongodb://localhost:27017/codementor
+   JWT_SECRET_KEY=your-secret-key-change-this
+   JWT_ALGORITHM=HS256
+   ANTHROPIC_API_KEY=your-anthropic-api-key
    ```
 
-3. **Run the application:**
+5. **Run the backend:**
    ```bash
-   python app.py
+   uvicorn main:app --reload
+   ```
+   Backend will run on `http://localhost:8000`
+
+### Frontend Setup
+
+1. **Navigate to frontend directory:**
+   ```bash
+   cd frontend
    ```
 
-4. **Access the application:**
-   Open your browser and navigate to `http://localhost:5000`
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-## Configuration
+3. **Configure environment variables:**
+   ```bash
+   cp .env.example .env
+   ```
+   Edit `.env` if needed:
+   ```
+   REACT_APP_API_URL=http://localhost:8000
+   ```
 
-### API Keys
-
-**OMDb API Key**: The application uses the OMDb API for movie data. The API key is configured in `app.py`:
-```python
-app.config['OMDB_API_KEY'] = '2b4844fb'
-```
-
-**Claude API Key (Optional)**: For AI-powered features, you can add your Claude API key during profile setup or in the settings. This enables:
-- Mood-based recommendations
-- AI plot insights
-- "Because You Liked" suggestions
-
-### Environment Variables
-
-You can set these environment variables for production:
-- `SECRET_KEY`: Flask secret key for session management
-- `MONGO_URI`: MongoDB connection string
-- `OMDB_API_KEY`: OMDb API key (overrides the default in app.py)
+4. **Run the frontend:**
+   ```bash
+   npm start
+   ```
+   Frontend will run on `http://localhost:3000`
 
 ## API Endpoints
 
-### `/`
-- **Method**: GET
-- **Description**: Renders the main application page
+### Authentication
+- `POST /api/auth/signup` - User registration
+- `POST /api/auth/login` - User login
 
-### `/api/config`
-- **Method**: GET
-- **Description**: Returns API configuration (OMDb key) to the frontend
-- **Response**: JSON with `omdb_key` field
+### Submissions
+- `POST /api/submissions/submit` - Submit code for analysis
+- `GET /api/submissions/history` - Get user's submission history
+- `GET /api/submissions/{id}` - Get specific submission
 
-### `/health`
-- **Method**: GET
-- **Description**: Health check endpoint
-- **Response**: JSON with `status: healthy`
+### Roadmaps
+- `GET /api/roadmaps/` - Get user's roadmaps
+- `GET /api/roadmaps/{id}` - Get specific roadmap
+- `PUT /api/roadmaps/{id}/milestone` - Update milestone status
 
-### Authentication Endpoints
-- `POST /api/register` - User registration
-- `POST /api/login` - User login
-- `POST /api/logout` - User logout
-- `GET /api/user` - Get current user info
+### Progress
+- `GET /api/progress/` - Get progress timeline
 
-## Technology Stack
+### Daily Challenges
+- `GET /api/challenges/today` - Get today's challenge
+- `POST /api/challenges/{id}/submit` - Submit challenge solution
+- `GET /api/challenges/streak` - Get current streak
 
-### Backend
-- **Flask 3.0.0**: Python web framework
-- **Flask-Login 0.6.3**: User authentication
-- **Flask-WTF 1.2.1**: Form handling
-- **MongoDB**: Database for user data
-- **Werkzeug 3.0.1**: WSGI utility library
+### Admin
+- `GET /api/admin/users` - List all users (with search)
+- `GET /api/admin/users/{id}` - Get user detail and journey
+- `POST /api/admin/users/{id}/note` - Add admin note
 
-### Frontend
-- **Vanilla JavaScript**: No frameworks, pure JS
-- **CSS3**: Custom styling with CSS variables
-- **HTML5**: Semantic markup
+## Database Schema
 
-### External APIs
-- **OMDb API**: Movie and TV show database
-- **Anthropic Claude API**: AI-powered features (optional)
-- **YouTube**: Trailer links
-- **JustWatch**: Streaming availability
+### Users
+- name, email, password_hash, role (user/admin)
+- primary_language, current_level
+- created_at timestamp
 
-## Data Persistence
+### Submissions
+- user_id, language, code_text, source
+- submitted_at timestamp
+- embedded ai_review (score, rank_label, strengths, weaknesses, tips)
 
-User data is stored in MongoDB:
-- User profiles and authentication
-- Watchlist with status and notes
-- Viewing history
-- Reminders
+### Roadmaps
+- user_id, language, generated_at
+- current_step, milestones array
 
-Browser localStorage is used for:
-- UI preferences
-- Language preference
-- Temporary session data
+### Progress Log
+- user_id, note, linked_submission_id
+- logged_at timestamp
 
-## Development
+### Daily Challenges
+- language, difficulty, problem_text
+- date_assigned timestamp
 
-### Running in Debug Mode
-The application runs in debug mode by default. For production:
-```python
-# In app.py, change:
-app.run(debug=False, host='0.0.0.0', port=5000)
-```
+### Challenge Attempts
+- user_id, challenge_id, submission_id
+- completed, attempted_at timestamp
 
-### Adding New Features
-- Backend routes: Add to `app.py`
-- Frontend logic: Add to `static/js/app.js`
-- Styling: Add to `static/css/style.css`
-- HTML templates: Modify `templates/index.html`
+## AI Integration
 
-## Browser Compatibility
+The platform uses Anthropic's Claude API for:
+1. **Code Analysis**: Evaluates code quality, assigns scores and ranks
+2. **Roadmap Generation**: Creates personalized learning paths
+3. **Challenge Generation**: Creates daily coding problems
 
-- Chrome/Edge (recommended)
-- Firefox
-- Safari
-- Mobile browsers (iOS Safari, Chrome Mobile)
+Mock responses are available when API key is not configured.
+
+## Usage
+
+1. **Sign up** as a new user
+2. **Submit code** in your preferred language
+3. **View AI analysis** with score, rank, and improvement tips
+4. **Track progress** in the timeline view
+5. **Follow your roadmap** if you're a beginner
+6.Complete **daily challenges** to maintain your streak
+
+## Admin Usage
+
+1. Create an admin user (set role to "admin" in database)
+2. Login as admin
+3. Access **Admin Panel** from dashboard
+4. View all users and their complete journey
+5. Add notes to guide users
+
+## Development Notes
+
+- The backend uses async/await throughout for performance
+- MongoDB indexes should be added for production (email, user_id + timestamps)
+- Rate limiting should be added for AI calls in production
+- CORS is enabled for all origins in development - restrict in production
 
 ## License
 
-This project is for educational purposes. The OMDb API and Claude API have their own terms of service.
-
-## Support
-
-For issues or questions, please check the browser console for error messages and ensure all dependencies are properly installed.
+This project is for educational purposes.
