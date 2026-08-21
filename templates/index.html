@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineVerse - Movie & TV Show Discovery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Auth Screen -->
+    <div id="authScreen" class="setup-screen hidden">
+        <div class="setup-card">
+            <h1>CineVerse</h1>
+            <p>Welcome! Sign in or create an account.</p>
+            
+            <!-- Login Form -->
+            <div id="loginForm">
+                <div class="form-group">
+                    <label>Username or Email</label>
+                    <input type="text" id="loginUsername" placeholder="Enter username or email">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter password">
+                </div>
+                <button class="btn btn-primary" onclick="handleLogin()" style="width: 100%">Sign In</button>
+                <p style="text-align: center; margin-top: 16px; color: var(--text-secondary);">
+                    Don't have an account? <a href="#" onclick="showRegisterForm()" style="color: var(--accent-blue);">Sign Up</a>
+                </p>
+            </div>
+            
+            <!-- Register Form -->
+            <div id="registerForm" class="hidden">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="regUsername" placeholder="Choose a username (min 3 chars)">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="regEmail" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="regPassword" placeholder="Choose a password (min 6 chars)">
+                </div>
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" id="regName" placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label>Pick your favorite genres (select 3)</label>
+                    <div class="genre-chips" id="genreChips"></div>
+                </div>
+                <button class="btn btn-primary" onclick="handleRegister()" style="width: 100%">Create Account</button>
+                <p style="text-align: center; margin-top: 16px; color: var(--text-secondary);">
+                    Already have an account? <a href="#" onclick="showLoginForm()" style="color: var(--accent-blue);">Sign In</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="#" class="logo">Cine<span>Verse</span></a>
+        <div class="search-container">
+            <input type="text" class="search-input" id="searchInput" placeholder="Search movies and TV shows...">
+            <span class="search-icon">🔍</span>
+            <div class="search-type-toggle">
+                <button class="search-type-btn active" data-type="both" onclick="setSearchType('both')">Both</button>
+                <button class="search-type-btn" data-type="movie" onclick="setSearchType('movie')">Movies</button>
+                <button class="search-type-btn" data-type="series" onclick="setSearchType('series')">TV Shows</button>
+            </div>
+        </div>
+        <div class="nav-actions">
+            <div class="language-switcher">
+                <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">🇺🇸</button>
+                <button class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">🇮🇳</button>
+                <button class="lang-btn" data-lang="es" onclick="setLanguage('es')">🇪🇸</button>
+                <button class="lang-btn" data-lang="fr" onclick="setLanguage('fr')">🇫🇷</button>
+            </div>
+            <button class="nav-btn" onclick="toggleSidebar()" title="Filters">
+                <span>⚙️</span>
+            </button>
+            <button class="nav-btn" onclick="toggleReminderPanel()" title="Reminders">
+                <span>🔔</span>
+                <span class="badge" id="reminderBadge">0</span>
+            </button>
+            <button class="nav-btn" onclick="handleLogout()" title="Logout" id="logoutBtn" style="display: none;">
+                <span>🚪</span>
+            </button>
+            <div class="profile-avatar" onclick="toggleProfilePanel()" id="profileAvatar">U</div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-section">
+                <h3 class="sidebar-title" data-i18n="discovery">Discovery</h3>
+                <button class="discovery-btn" onclick="surpriseMe()">
+                    <span class="icon">🎲</span>
+                    <span data-i18n="surpriseMe">Surprise Me</span>
+                </button>
+                <button class="discovery-btn" onclick="findHiddenGems()">
+                    <span class="icon">💎</span>
+                    <span data-i18n="hiddenGems">Hidden Gems</span>
+                </button>
+                <button class="discovery-btn" onclick="findBingeWorthy()">
+                    <span class="icon">📺</span>
+                    <span data-i18n="bingeWorthy">Binge-Worthy</span>
+                </button>
+                <button class="discovery-btn" onclick="findNewReleases()">
+                    <span class="icon">🆕</span>
+                    <span data-i18n="newReleases">New Releases</span>
+                </button>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="sidebar-title" data-i18n="filters">Filters</h3>
+                <div class="filter-group">
+                    <label class="filter-label" data-i18n="genre">Genre</label>
+                    <div class="filter-chips" id="genreFilters"></div>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label" data-i18n="type">Type</label>
+                    <div class="filter-chips">
+                        <button class="filter-chip" data-filter="movie" onclick="toggleTypeFilter('movie')">Movie</button>
+                        <button class="filter-chip" data-filter="series" onclick="toggleTypeFilter('series')">TV Series</button>
+                        <button class="filter-chip" data-filter="mini" onclick="toggleTypeFilter('mini')">Mini-Series</button>
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label" data-i18n="yearRange">Year Range</label>
+                    <input type="range" class="range-slider" id="yearMin" min="1970" max="2025" value="1970" onchange="updateYearFilter()">
+                    <input type="range" class="range-slider" id="yearMax" min="1970" max="2025" value="2025" onchange="updateYearFilter()">
+                    <span id="yearRangeLabel">1970 - 2025</span>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label" data-i18n="minRating">Min IMDb Rating</label>
+                    <input type="range" class="range-slider" id="ratingMin" min="0" max="10" step="0.5" value="0" onchange="updateRatingFilter()">
+                    <span id="ratingLabel">0+</span>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label" data-i18n="language">Language</label>
+                    <select id="languageFilter" onchange="applyFilters()">
+                        <option value="">All Languages</option>
+                        <option value="English">English</option>
+                        <option value="Hindi">Hindi</option>
+                        <option value="Spanish">Spanish</option>
+                        <option value="French">French</option>
+                        <option value="Korean">Korean</option>
+                        <option value="Japanese">Japanese</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label" data-i18n="runtime">Runtime</label>
+                    <div class="filter-chips">
+                        <button class="filter-chip" onclick="setRuntimeFilter('short')">Short (&lt;90m)</button>
+                        <button class="filter-chip" onclick="setRuntimeFilter('standard')">Standard (90-150m)</button>
+                        <button class="filter-chip" onclick="setRuntimeFilter('long')">Long (150m+)</button>
+                    </div>
+                </div>
+                <button class="btn btn-secondary" onclick="clearFilters()" style="width: 100%; margin-top: 16px;" data-i18n="clearFilters">Clear Filters</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Results Section -->
+            <div class="section-header">
+                <h2 class="section-title" id="resultsTitle" data-i18n="trending">Trending Now</h2>
+                <select class="sort-select" id="sortSelect" onchange="sortResults()">
+                    <option value="relevance" data-i18n="relevance">Relevance</option>
+                    <option value="rating" data-i18n="rating">IMDb Rating</option>
+                    <option value="year" data-i18n="year">Year</option>
+                    <option value="title" data-i18n="title">Title A-Z</option>
+                </select>
+            </div>
+
+            <div class="movie-grid" id="movieGrid">
+                <!-- Movies will be loaded here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Detail Panel -->
+    <div class="detail-panel" id="detailPanel">
+        <button class="detail-close" onclick="closeDetailPanel()">×</button>
+        <div id="detailContent">
+            <!-- Detail content will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Profile Panel -->
+    <div class="profile-panel" id="profilePanel">
+        <button class="detail-close" onclick="closeProfilePanel()">×</button>
+        <div class="profile-header">
+            <div class="profile-avatar-large" id="profileAvatarLarge">U</div>
+            <div class="profile-info">
+                <h2 id="profileName">User</h2>
+                <p id="profileJoinDate">Joined: --</p>
+            </div>
+        </div>
+        <div class="profile-tabs">
+            <button class="profile-tab active" data-tab="stats" onclick="switchProfileTab('stats')" data-i18n="stats">Stats</button>
+            <button class="profile-tab" data-tab="history" onclick="switchProfileTab('history')" data-i18n="history">History</button>
+            <button class="profile-tab" data-tab="watchlist" onclick="switchProfileTab('watchlist')" data-i18n="watchlist">Watchlist</button>
+        </div>
+        <div class="profile-content active" id="statsContent">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalWatched">0</div>
+                    <div class="stat-label" data-i18n="totalWatched">Total Watched</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="avgRating">0.0</div>
+                    <div class="stat-label" data-i18n="avgRating">Avg IMDb Rating</div>
+                </div>
+            </div>
+            <h4 style="margin-bottom: 12px;" data-i18n="favoriteGenre">Favorite Genre</h4>
+            <div id="favoriteGenreBar">
+                <p id="favoriteGenreName">--</p>
+                <div class="genre-bar">
+                    <div class="genre-bar-fill" id="favoriteGenreFill" style="width: 0%"></div>
+                </div>
+            </div>
+            <h4 style="margin: 20px 0 12px;" data-i18n="genreBreakdown">Genre Breakdown</h4>
+            <div id="genreBreakdown"></div>
+        </div>
+        <div class="profile-content" id="historyContent">
+            <div id="historyList"></div>
+            <button class="btn btn-secondary" onclick="clearHistory()" style="width: 100%; margin-top: 16px;" data-i18n="clearHistory">Clear History</button>
+        </div>
+        <div class="profile-content" id="watchlistContent">
+            <div id="watchlistList"></div>
+            <button class="export-btn" onclick="exportWatchlist('txt')" data-i18n="exportTxt">Export as TXT</button>
+            <button class="export-btn" onclick="exportWatchlist('json')" data-i18n="exportJson">Export as JSON</button>
+            <button class="export-btn" onclick="importWatchlist()" data-i18n="import">Import Watchlist</button>
+            <input type="file" id="importInput" accept=".json" style="display: none" onchange="handleImport(event)">
+        </div>
+    </div>
+
+    <!-- Reminder Panel -->
+    <div class="reminder-panel" id="reminderPanel">
+        <button class="detail-close" onclick="closeReminderPanel()">×</button>
+        <h3 class="sidebar-title" data-i18n="reminders">Reminders</h3>
+        <div id="reminderList"></div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">🎬</span>
+        <span class="toast-message" id="toastMessage"></span>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modal">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <h3 class="modal-title" id="modalTitle"></h3>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="mobile-nav">
+        <div class="mobile-nav-items">
+            <button class="mobile-nav-item active" onclick="showMobileSection('home')">
+                <span>🏠</span>
+                <small data-i18n="home">Home</small>
+            </button>
+            <button class="mobile-nav-item" onclick="showMobileSection('search')">
+                <span>🔍</span>
+                <small data-i18n="search">Search</small>
+            </button>
+            <button class="mobile-nav-item" onclick="toggleProfilePanel()">
+                <span>📋</span>
+                <small data-i18n="watchlist">Watchlist</small>
+            </button>
+            <button class="mobile-nav-item" onclick="toggleProfilePanel()">
+                <span>👤</span>
+                <small data-i18n="profile">Profile</small>
+            </button>
+        </div>
+    </nav>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
