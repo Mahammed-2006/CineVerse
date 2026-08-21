@@ -1,0 +1,50 @@
+CodeMentor AI - Manual Run Instructions
+=======================================
+
+Prerequisites:
+- Python 3.12 installed
+- Node.js and npm installed
+- MongoDB running on localhost:27027
+
+Backend Setup:
+1. Open terminal
+2. Navigate to backend directory:
+   cd c:\Users\SK MAHAMMED\web\Project_Folder\CodeMentorAI\backend
+3. Install dependencies (if not already installed):
+   pip install -r requirements.txt
+4. Start backend server:
+   uvicorn main:app --reload
+5. Backend will run on http://127.0.0.1:8000
+
+Frontend Setup:
+1. Open new terminal
+2. Navigate to frontend directory:
+   cd c:\Users\SK MAHAMMED\web\Project_Folder\CodeMentorAI\frontend
+3. Install dependencies (if not already installed):
+   npm install 
+4. Start frontend server:
+   npm start
+5. Frontend will run on http://localhost:3000
+
+Access the Application:
+- Open browser and go to http://localhost:3000
+- Backend API is available at http://127.0.0.1:8000
+
+Features:
+- Code submission with AI analysis (OpenAI GPT-3.5-turbo)
+- Online code compiler (Piston API with local Python fallback)
+- Daily LeetCode challenges
+- Progress tracking and roadmaps
+- User authentication
+
+Environment Variables (backend/.env):
+- MONGODB_URI=mongodb://localhost:27017/codementor
+- JWT_SECRET_KEY=your-secret-key-change-this
+- JWT_ALGORITHM=HS256
+- OPENAI_API_KEY=your-openai-api-key
+
+Troubleshooting:
+- If backend fails to start, check MongoDB is running
+- If frontend fails, check Node.js is installed
+- For AI analysis errors, verify OPENAI_API_KEY is valid
+- For code execution errors, check internet connection for Piston API
