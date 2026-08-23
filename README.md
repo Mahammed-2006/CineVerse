@@ -1,260 +1,336 @@
-# CodeMentor AI - AI-Integrated Code Testing & Mentorship Platform
+# CineVerse - Movie & TV Show Discovery Platform
 
-An AI-powered platform where users submit code, receive AI analysis, skill rankings, and personalized improvement tips. Beginners get structured learning roadmaps, and admins can oversee all users' progress.
+A full-stack web application for discovering and tracking movies and TV shows. Built with Flask, MongoDB, and modern frontend technologies, CineVerse offers personalized recommendations, watchlist management, viewing history, and daily challenges.
 
 ## Features
 
 ### Core Features
-- **Code Submission**: Submit code in multiple languages with AI-powered analysis
-- **Skill Ranking**: Get ranked as Beginner, Intermediate, Advanced, or Expert
-- **Personalized Roadmaps**: Auto-generated learning paths for beginners
-- **Progress Tracking**: Timeline view of all submissions and improvements
-- **Daily Challenges**: Daily coding problems to maintain consistency
-- **Streak Tracking**: Track daily challenge completion streaks
+- **Movie & TV Show Discovery** - Browse trending content, search by title, and explore personalized recommendations
+- **Watchlist Management** - Save movies and shows to your watchlist with status tracking (want to watch, watching, watched)
+- **Viewing History** - Automatically track what you've watched with timestamps
+- **Personalized Reminders** - Set reminders for when to watch specific content
+- **Daily Challenges** - Curated daily movie/TV show suggestions with streak tracking
+- **Multi-language Support** - Interface available in English, Hindi, Spanish, and French
+- **Advanced Filtering** - Filter by genre, type, year range, IMDb rating, language, and runtime
 
-### User Panel
-- Profile with current rank and level
-- Submission history with scores
-- Roadmap progress with checkable milestones
-- Progress timeline with dated entries
-- Daily challenge display and submission
+### User Experience
+- **Responsive Design** - Works seamlessly on desktop and mobile devices
+- **Dark/Light Themes** - Automatic theme detection with manual override
+- **Interactive UI** - Modern interface with smooth animations and transitions
+- **Genre Preferences** - Select favorite genres during signup for personalized recommendations
+- **Profile Statistics** - View your watching stats, favorite genres, and progress
 
-### Admin Panel
-- View all users with search/filter
-- Full user journey view (code + review history)
-- Add manual notes to user progress
-- Search by language or rank
+### Technical Features
+- **Secure Authentication** - User registration, login, and session management with password hashing
+- **RESTful API** - Well-organized backend endpoints for all functionality
+- **MongoDB Integration** - Efficient data storage with proper indexing
+- **Environment Configuration** - Easy setup with .env file
+- **Health Check Endpoint** - Monitoring and deployment readiness
 
 ## Tech Stack
 
 ### Backend
-- **FastAPI**: Modern async Python web framework
-- **MongoDB**: Flexible document database via Beanie ODM
-- **Motor**: Async MongoDB driver
-- **JWT**: Token-based authentication
-- **Anthropic Claude API**: AI code analysis and roadmap generation
+- **Python 3.8+** - Core programming language
+- **Flask 3.0.0** - Lightweight web framework
+- **Flask-Login** - User authentication and session management
+- **PyMongo 4.6.1** - MongoDB driver
+- **python-dotenv** - Environment variable management
+- **Werkzeug** - Security utilities including password hashing
+- **OMDb API** - Movie and TV show metadata
 
 ### Frontend
-- **React**: Component-based UI
-- **TailwindCSS**: Utility-first styling
-- **Monaco Editor**: Code editor component
-- **React Router**: Client-side routing
-- **Axios**: HTTP client
+- **HTML5** - Semantic markup
+- **CSS3** - Custom styling with CSS variables for theming
+- **Vanilla JavaScript** - Interactive UI components
+- **Google Fonts** - Inter and Bebas Neue typography
+- **Responsive Design** - Mobile-first approach
+
+### Database
+- **MongoDB** - Document database for flexible data storage
+  - Collections: users, watchlist, history, reminders
 
 ## Project Structure
 
 ```
-backend/
-├── app/
-│   ├── core/
-│   │   ├── config.py          # Configuration settings
-│   │   ├── database.py        # MongoDB connection
-│   │   └── security.py       # JWT and password hashing
-│   ├── models/
-│   │   ├── user.py            # User model
-│   │   ├── submission.py      # Code submission model
-│   │   ├── roadmap.py         # Learning roadmap model
-│   │   ├── progress_log.py    # Progress tracking model
-│   │   ├── daily_challenge.py # Daily challenge model
-│   │   └── challenge_attempt.py # Challenge attempt model
-│   ├── routes/
-│   │   ├── auth.py            # Authentication endpoints
-│   │   ├── submissions.py     # Code submission endpoints
-│   │   ├── roadmaps.py        # Roadmap endpoints
-│   │   ├── progress.py        # Progress tracking endpoints
-│   │   ├── challenges.py      # Daily challenge endpoints
-│   │   └── admin.py           # Admin panel endpoints
-│   └── services/
-│       └── ai_service.py      # AI integration (Claude API)
-├── main.py                    # FastAPI application entry point
-├── requirements.txt           # Python dependencies
-└── .env.example              # Environment variables template
-
-frontend/
-├── src/
-│   ├── components/            # Reusable components
-│   ├── context/
-│   │   └── AuthContext.jsx   # Authentication context
-│   ├── pages/
-│   │   ├── Login.jsx         # Login page
-│   │   ├── Signup.jsx        # Signup page
-│   │   ├── Dashboard.jsx     # Main dashboard
-│   │   ├── Submit.jsx        # Code submission page
-│   │   ├── Roadmaps.jsx      # Roadmap view
-│   │   ├── Progress.jsx      # Progress timeline
-│   │   └── Admin.jsx         # Admin panel
-│   ├── services/
-│   │   └── api.js            # API client
-│   ├── App.jsx               # Main app component
-│   └── index.js              # React entry point
-├── public/
-│   └── index.html            # HTML template
-├── package.json              # Node dependencies
-├── tailwind.config.js        # Tailwind configuration
-└── .env.example              # Environment variables template
+CineVerse-movies/
+├── app.py                  # Main Flask application
+├── requirements.txt        # Python dependencies
+├── .env.example           # Environment variables template
+├── cineverse.db           # MongoDB data file (if using embedded MongoDB)
+├── movie-discovery-app.html # Static HTML version (reference)
+├── templates/
+│   └── index.html         # Main HTML template
+├── static/
+│   ├── css/
+│   │   └── style.css      # Stylesheet
+│   └── js/
+│       └── app.js         # Frontend logic
+└── .vscode/
+    └── launch.json        # VS Code debugger configuration
 ```
+
+### Key Backend Components (`app.py`)
+- **Authentication System** - Registration, login, logout, session management
+- **Watchlist Endpoints** - Add, remove, update, and retrieve watchlist items
+- **History Endpoints** - Track viewing history and clear history
+- **Reminders System** - Set and manage content reminders
+- **Health Check** - `/health` endpoint for monitoring
+- **Configuration** - Environment-based settings for port, secret keys, database URI
+- **Database Initialization** - Automatic index creation for performance
+
+### Frontend Components
+- **Authentication Screen** - Login/Register modal with form validation
+- **Navigation Bar** - Search, language selector, filters, user profile
+- **Main Content Area** - Movie/TV show grid with sorting options
+- **Detail Panel** - Detailed view of selected content
+- **Profile Panel** - User statistics, history, and watchlist management
+- **Reminder Panel** - View and manage content reminders
+- **Responsive Layout** - Adapts to mobile, tablet, and desktop screens
 
 ## Setup Instructions
 
 ### Prerequisites
-- Python 3.8 or higher
-- Node.js 16 or higher
-- MongoDB (local or MongoDB Atlas)
+- Python 3.8 or higher installed
+- MongoDB installed and running (local or cloud instance like MongoDB Atlas)
+- Modern web browser (Chrome, Firefox, Safari, Edge)
 
 ### Backend Setup
-
-1. **Navigate to backend directory:**
+1. **Clone the repository** (if not already done)
    ```bash
-   cd backend
+   git clone <repository-url>
+   cd CineVerse-movies
    ```
 
-2. **Create virtual environment:**
+2. **Create and activate a virtual environment**
    ```bash
+   # Windows
    python -m venv venv
-   venv\Scripts\activate  # On Windows
-   source venv/bin/activate  # On Unix
+   venv\Scripts\activate
+   
+   # Unix/macOS
+   python -m venv venv
+   source venv/bin/activate
    ```
 
-3. **Install dependencies:**
+3. **Install Python dependencies**
    ```bash
    pip install -r requirements.txt
    ```
 
-4. **Configure environment variables:**
+4. **Configure environment variables**
    ```bash
+   # Copy the example file
    cp .env.example .env
-   ```
-   Edit `.env` with your settings:
-   ```
-   MONGODB_URI=mongodb://localhost:27017/codementor
-   JWT_SECRET_KEY=your-secret-key-change-this
-   JWT_ALGORITHM=HS256
-   ANTHROPIC_API_KEY=your-anthropic-api-key
+   
+   # Edit .env with your settings (optional - defaults work for local development)
+   # SECRET_KEY=your-secret-key-here
+   # MONGO_URI=mongodb://localhost:27017/Cineverse
+   # OMDB_API_KEY=your-omdb-api-key (optional, default key included)
    ```
 
-5. **Run the backend:**
+5. **Run the Flask application**
    ```bash
-   uvicorn main:app --reload
+   python app.py
+   # or for development with auto-reload:
+   # flask --app app run --debug
    ```
-   Backend will run on `http://localhost:8000`
+   
+   The server will start on `http://localhost:5000` by default
 
-### Frontend Setup
+### Frontend Access
+Once the backend is running, open your web browser and navigate to:
+```
+http://localhost:5000
+```
 
-1. **Navigate to frontend directory:**
-   ```bash
-   cd frontend
-   ```
-
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-
-3. **Configure environment variables:**
-   ```bash
-   cp .env.example .env
-   ```
-   Edit `.env` if needed:
-   ```
-   REACT_APP_API_URL=http://localhost:8000
-   ```
-
-4. **Run the frontend:**
-   ```bash
-   npm start
-   ```
-   Frontend will run on `http://localhost:3000`
+The frontend is served directly by the Flask backend through the `/` route which renders `templates/index.html`.
 
 ## API Endpoints
 
 ### Authentication
-- `POST /api/auth/signup` - User registration
-- `POST /api/auth/login` - User login
+- `POST /api/auth/register` - Register a new user
+- `POST /api/auth/login` - Login user
+- `POST /api/auth/logout` - Logout user
+- `GET /api/auth/me` - Get current user information
 
-### Submissions
-- `POST /api/submissions/submit` - Submit code for analysis
-- `GET /api/submissions/history` - Get user's submission history
-- `GET /api/submissions/{id}` - Get specific submission
+### Watchlist
+- `GET /api/watchlist` - Get user's watchlist
+- `POST /api/watchlist` - Add item to watchlist
+- `DELETE /api/watchlist/<imdb_id>` - Remove item from watchlist
+- `PUT /api/watchlist/<imdb_id>` - Update watchlist item status/notes
 
-### Roadmaps
-- `GET /api/roadmaps/` - Get user's roadmaps
-- `GET /api/roadmaps/{id}` - Get specific roadmap
-- `PUT /api/roadmaps/{id}/milestone` - Update milestone status
+### History
+- `GET /api/history` - Get user's viewing history
+- `POST /api/history` - Add item to history
+- `DELETE /api/history` - Clear user's history
 
-### Progress
-- `GET /api/progress/` - Get progress timeline
+### Reminders
+- `GET /api/reminders` - Get user's reminders
+- `POST /api/reminders` - Add a reminder
+- `DELETE /api/reminders/<reminder_id>` - Delete a reminder
 
-### Daily Challenges
-- `GET /api/challenges/today` - Get today's challenge
-- `POST /api/challenges/{id}/submit` - Submit challenge solution
-- `GET /api/challenges/streak` - Get current streak
-
-### Admin
-- `GET /api/admin/users` - List all users (with search)
-- `GET /api/admin/users/{id}` - Get user detail and journey
-- `POST /api/admin/users/{id}/note` - Add admin note
+### Health
+- `GET /health` - Health check endpoint
+- `GET /api/config` - Get frontend configuration (OMDb key, auth status)
 
 ## Database Schema
 
-### Users
-- name, email, password_hash, role (user/admin)
-- primary_language, current_level
-- created_at timestamp
+### Users Collection
+```javascript
+{
+  _id: ObjectId,
+  username: string (unique),
+  email: string (unique),
+  password_hash: string,
+  name: string,
+  favorite_genres: array of strings,
+  created_at: timestamp
+}
+```
 
-### Submissions
-- user_id, language, code_text, source
-- submitted_at timestamp
-- embedded ai_review (score, rank_label, strengths, weaknesses, tips)
+### Watchlist Collection
+```javascript
+{
+  _id: ObjectId,
+  user_id: ObjectId (ref to users),
+  imdb_id: string,
+  title: string,
+  year: string,
+  poster: string (URL),
+  status: string (want/watching/watched),
+  notes: string,
+  added_at: timestamp
+}
+```
 
-### Roadmaps
-- user_id, language, generated_at
-- current_step, milestones array
+### History Collection
+```javascript
+{
+  _id: ObjectId,
+  user_id: ObjectId (ref to users),
+  imdb_id: string,
+  title: string,
+  year: string,
+  poster: string (URL),
+  viewed_at: timestamp
+}
+```
 
-### Progress Log
-- user_id, note, linked_submission_id
-- logged_at timestamp
+### Reminders Collection
+```javascript
+{
+  _id: ObjectId,
+  user_id: ObjectId (ref to users),
+  imdb_id: string,
+  title: string,
+  year: string,
+  poster: string (URL),
+  reminder_time: timestamp,
+  created_at: timestamp
+}
+```
 
-### Daily Challenges
-- language, difficulty, problem_text
-- date_assigned timestamp
+## Features in Detail
 
-### Challenge Attempts
-- user_id, challenge_id, submission_id
-- completed, attempted_at timestamp
+### Authentication System
+- Secure password hashing using bcrypt via Werkzeug
+- Session-based authentication with Flask-Login
+- Form validation for registration and login
+- Protected routes requiring authentication
+- Automatic login after registration
 
-## AI Integration
+### Watchlist Functionality
+- Add movies/shows with status tracking
+- Update status (want to watch → watching → watched)
+- Add personal notes to watchlist items
+- Prevent duplicate entries for same user/IMDb ID
+- Export/import watchlist functionality (in UI)
 
-The platform uses Anthropic's Claude API for:
-1. **Code Analysis**: Evaluates code quality, assigns scores and ranks
-2. **Roadmap Generation**: Creates personalized learning paths
-3. **Challenge Generation**: Creates daily coding problems
+### History Tracking
+- Automatic recording of viewed content
+- Timestamp-based tracking
+- Limit to recent 50 items for performance
+- One-click history clearing
 
-Mock responses are available when API key is not configured.
+### Reminder System
+- Set reminders for specific content
+- Date/time-based reminders
+- View upcoming reminders in panel
+- Delete reminders when no longer needed
 
-## Usage
+### Discovery & Filtering
+- Trending content on homepage load
+- Search functionality (would connect to OMDb API)
+- Multiple filter types:
+  - Genre (dynamic based on available content)
+  - Type (Movie, TV Series, Mini-Series)
+  - Year Range (slider controls)
+  - IMDb Rating (minimum rating filter)
+  - Language (dropdown selection)
+  - Runtime (short/standard/long categories)
+- Sort options (relevance, rating, year, title)
 
-1. **Sign up** as a new user
-2. **Submit code** in your preferred language
-3. **View AI analysis** with score, rank, and improvement tips
-4. **Track progress** in the timeline view
-5. **Follow your roadmap** if you're a beginner
-6.Complete **daily challenges** to maintain your streak
+### User Profile & Statistics
+- Avatar display with username fallback
+- Join date tracking
+- Watching statistics:
+  - Total movies/shows watched
+  - Average IMDb rating of watched content
+  - Favorite genre calculation
+  - Genre breakdown visualization
+- Tabbed interface for stats/history/watchlist
 
-## Admin Usage
+## Configuration
 
-1. Create an admin user (set role to "admin" in database)
-2. Login as admin
-3. Access **Admin Panel** from dashboard
-4. View all users and their complete journey
-5. Add notes to guide users
+### Environment Variables (.env file)
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `SECRET_KEY` | Flask session secret key | `dev-secret-key-change-in-production-use-strong-random-key` |
+| `MONGO_URI` | MongoDB connection string | `mongodb://localhost:27017/Cineverse` |
+| `OMDB_API_KEY` | OMDb API key for movie data | `2b4844fb` (demo key) |
 
-## Development Notes
+### Application Configuration (in app.py)
+- Port: 5000 (configurable via app.run())
+- Debug: True during development
+- Host: 0.0.0.0 (accessible on network)
 
-- The backend uses async/await throughout for performance
-- MongoDB indexes should be added for production (email, user_id + timestamps)
-- Rate limiting should be added for AI calls in production
-- CORS is enabled for all origins in development - restrict in production
+## Deployment Notes
+
+### Development
+- Run with `python app.py` for automatic reload on changes
+- MongoDB should be running locally on default port
+- Frontend served directly by Flask templates
+
+### Production
+1. Set `SECRET_KEY` to a strong random value
+2. Consider using a production WSGI server (gunicorn, uWSGI)
+3. Disable debug mode (`debug=False`)
+4. Use environment-specific configuration
+5. Ensure MongoDB is properly secured and backed up
+6. Consider rate limiting for public endpoints
+7. Use a reverse proxy (nginx, Apache) for SSL termination
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+Please ensure your code follows the existing style and includes appropriate tests for new functionality.
 
 ## License
 
-This project is for educational purposes.
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## Acknowledgments
+
+- OMDb API for movie and TV show data
+- Flask community for excellent documentation and extensions
+- MongoDB for flexible data storage
+- Google Fonts for beautiful typography
+- The open source community for inspiration and tools
+
+---
+*CineVerse - Discover, Track, Enjoy*
